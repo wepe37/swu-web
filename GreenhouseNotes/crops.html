@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>작물 관리 | 농장노트</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/crops.css">
+    <script src="js/sample-crops.js" defer></script>
+    <script src="js/crops.js" defer></script>
+</head>
+<body class="crops-page">
+    <!-- 상단 메뉴와 로고 -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html">
+                <img src="images/logo.png" alt="농장노트 홈" width="2172" height="724">
+            </a>
+            <nav class="main-nav" aria-label="주 메뉴">
+                <a href="index.html">홈</a>
+                <a href="crops.html" aria-current="page">작물 관리</a>
+                <a href="records.html">환경 기록</a>
+                <a href="favorites.html">즐겨찾기</a>
+                <a href="harvest.html">수확·선별</a>
+                <a href="shipments.html">재고·출고</a>
+            </nav>
+            <a class="login-link" href="login.html">로그인</a>
+        </div>
+    </header>
+
+    <main class="container crops-main">
+        <!-- 작물 관리 화면 안내 -->
+        <div class="crops-heading">
+            <h1 class="heading-with-icon"><span class="heading-icon" aria-hidden="true">🌱</span>작물 관리</h1>
+            <p>등록한 작물은 환경 기록과 수확 기록에서 선택할 수 있어요.</p>
+        </div>
+
+
+        <div class="crops-grid">
+            <!-- 작물 이름을 직접 입력하는 등록 양식 -->
+            <section class="crop-panel" aria-labelledby="crop-add-title">
+                <div class="section-header">
+                    <h2 id="crop-add-title">작물 추가</h2>
+                </div>
+                <form class="crop-add-form" id="crop-add-form" method="post">
+                    <div class="crop-name-field">
+                        <label for="crop-name">작물 이름</label>
+                        <input type="text" id="crop-name" name="crop_name" placeholder="예: 사과" maxlength="40" required>
+                    </div>
+                    <button class="button" type="submit">추가</button>
+                </form>
+                <p class="crop-help">작물 등록은 로그인 후 사용할 수 있어요.</p>
+            </section>
+
+            <!-- 등록된 작물 목록 -->
+            <section class="crop-panel" aria-labelledby="crop-list-title">
+                <div class="section-header">
+                    <h2 id="crop-list-title">등록된 작물</h2>
+                    <p id="sample-crop-count">예시 작물 3종</p>
+                </div>
+                <ul class="crop-list" id="sample-crop-list"></ul>
+            </section>
+        </div>
+    </main>
+
+    <!-- 바닥글 -->
+    <footer class="site-footer">
+        <div class="container footer-inner"><span>농장노트</span></div>
+    </footer>
+</body>
+</html>

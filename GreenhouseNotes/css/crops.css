@@ -1,0 +1,122 @@
+/* 작물 관리 페이지의 여백과 제목 */
+.crops-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.crops-main {
+    flex: 1;
+    padding-block: 48px 68px;
+}
+
+.crops-heading {
+    margin-bottom: 24px;
+}
+
+.crops-heading h1 {
+    font-size: clamp(30px, 5vw, 43px);
+    line-height: 1.2;
+    letter-spacing: -.07em;
+}
+
+.crops-heading p {
+    margin-top: 8px;
+    color: var(--muted);
+}
+
+/* 작물 추가와 목록을 담는 카드 */
+.crops-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 18px;
+}
+
+.crop-panel {
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+}
+
+.crop-help {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* 작물 이름 입력과 추가 버튼 */
+.crop-add-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 9px;
+}
+
+.crop-name-field {
+    display: grid;
+    gap: 5px;
+}
+
+.crop-name-field label {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.crop-name-field input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #becbbd;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+}
+
+.crop-add-form .button {
+    justify-content: center;
+    border: 0;
+    font-family: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.crop-name-field input:focus-visible, .crop-add-form .button:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+
+/* 등록된 작물 목록 */
+.crop-list {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+}
+
+.crop-list li {
+    padding: 11px 4px;
+    font-weight: 700;
+}
+
+.crop-list li + li {
+    border-top: 1px solid var(--line);
+}
+
+/* 작은 화면에서는 작물 추가 칸을 목록 위에 표시 */
+@media (max-width: 640px) {
+    .crops-main {
+        padding-block: 30px 54px;
+    }
+
+    .crops-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .crop-panel {
+        padding: 17px;
+    }
+}

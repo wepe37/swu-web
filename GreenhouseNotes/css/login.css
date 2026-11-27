@@ -1,0 +1,169 @@
+/* 연녹색 배경과 가운데 카드 */
+.auth-page {
+    background: #e6efdf;
+}
+
+.auth-layout {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 32px 24px;
+}
+
+.auth-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+    gap: 12px;
+    width: min(100%, 940px);
+    padding: 16px;
+    border: 1px solid #d4dfcf;
+    border-radius: 26px;
+    background: #fff;
+    box-shadow: 0 16px 36px #354f3e15;
+}
+
+/* 로고와 화면 제목 */
+.auth-panel {
+    align-self: center;
+    padding: 36px clamp(20px, 4vw, 51px);
+}
+
+.auth-brand {
+    display: block;
+    width: 124px;
+    margin: 0 auto 16px;
+}
+
+.auth-heading {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.auth-heading h1 {
+    font-size: clamp(24px, 3vw, 30px);
+    line-height: 1.25;
+    letter-spacing: -.065em;
+}
+
+.auth-heading p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* 아이디와 비밀번호 입력창 */
+.auth-form {
+    display: grid;
+    gap: 14px;
+}
+
+.auth-field {
+    display: grid;
+    gap: 5px;
+}
+
+.auth-field label {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.auth-field input {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 13px;
+    border: 1px solid #b7c5b6;
+    border-radius: 22px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+}
+
+.auth-field input:focus {
+    border-color: var(--green);
+    outline: 2px solid #4f735330;
+    outline-offset: 1px;
+}
+
+/* 제출 버튼과 화면 미리보기 안내 */
+.auth-form .button {
+    justify-content: center;
+    margin-top: 5px;
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.auth-form .button:focus-visible {
+    outline: 3px solid #527154;
+    outline-offset: 3px;
+}
+
+.auth-message {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+.auth-message:empty {
+    margin-top: -14px;
+}
+
+/* 로그인과 회원가입 사이 이동 */
+.auth-switch {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+.auth-switch a {
+    margin-left: 5px;
+    color: var(--green);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* 카드 오른쪽 사진 */
+.auth-photo {
+    position: relative;
+    min-height: 480px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #d3dfc9;
+}
+
+.auth-photo img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.login-photo img {
+    object-position: 60% center;
+}
+
+/* 작은 화면에서는 폼 아래에 사진 배치 */
+@media (max-width: 700px) {
+    .auth-layout {
+        padding: 20px 14px;
+    }
+
+    .auth-card {
+        grid-template-columns: 1fr;
+        width: min(100%, 480px);
+        padding: 12px;
+    }
+
+    .auth-panel {
+        padding: 24px 16px 20px;
+    }
+
+    .auth-photo {
+        min-height: 200px;
+    }
+}

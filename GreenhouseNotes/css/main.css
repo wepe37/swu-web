@@ -1,0 +1,156 @@
+/* 첫 화면 소개와 농장 이미지 */
+.hero {
+    padding-top: clamp(30px, 6vw, 70px);
+    text-align: center;
+}
+
+.hero h1 {
+    margin-bottom: clamp(24px, 4vw, 42px);
+    font-family: "Noto Serif KR", Batang, "Times New Roman", serif;
+    font-size: clamp(29px, 4.65vw, 62px);
+    line-height: 1.22;
+    letter-spacing: -.07em;
+}
+
+.hero-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+}
+
+/* 아래 화살표와 호버 효과 */
+.scroll-link {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 12px auto 18px;
+    border-radius: 50%;
+}
+
+.scroll-link:hover {
+    background: var(--soft-green);
+}
+
+.scroll-link span {
+    width: 12px;
+    height: 12px;
+    margin-top: -5px;
+    border-right: 2px solid var(--green);
+    border-bottom: 2px solid var(--green);
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+}
+
+/* 아래 화살표에 마우스를 올리면 살짝 내려가기 */
+.scroll-link:hover span {
+    transform: translateY(4px) rotate(45deg);
+}
+
+/* 오늘의 기록 */
+.dashboard {
+    padding: 10px 0 70px;
+    border-top: 1px solid var(--line);
+}
+
+.intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 20px;
+    padding: 28px 0 42px;
+}
+
+.intro h2 {
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.2;
+    letter-spacing: -.07em;
+}
+
+.intro p {
+    margin: 9px 0 17px;
+    color: var(--muted);
+}
+
+.intro-picture {
+    overflow: hidden;
+}
+
+.intro-picture img {
+    display: block;
+    width: 130%;
+    height: auto;
+    margin: -14% -13% -6%;
+}
+
+/* 농장 현황과 최근 기록 */
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding-block: 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+}
+
+.status-grid div {
+    padding-inline: 21px;
+}
+
+.status-grid div + div {
+    border-left: 1px solid var(--line);
+}
+
+.status-grid dt {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.status-grid dd {
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 700;
+    letter-spacing: -.055em;
+}
+
+.status-grid small {
+    margin-left: 4px;
+    font-size: .52em;
+    letter-spacing: 0;
+}
+
+.recent-records {
+    margin-top: 32px;
+}
+
+/* 작은 화면의 메인 페이지 */
+@media (max-width: 640px) {
+    .hero-image {
+        min-height: 200px;
+        object-fit: cover;
+        object-position: 37% center;
+    }
+
+    .intro {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding-block: 26px 18px;
+    }
+
+    .status-grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 0;
+    }
+
+    .status-grid div {
+        padding: 12px 15px;
+    }
+
+    .status-grid div:nth-child(3) {
+        border-left: 0;
+    }
+
+    .status-grid div:nth-child(n + 3) {
+        border-top: 1px solid var(--line);
+    }
+}

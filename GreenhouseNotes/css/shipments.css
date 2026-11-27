@@ -1,0 +1,63 @@
+.stock-table td.stock-empty {
+    padding: 26px 16px;
+    color: var(--muted);
+    font-weight: 400;
+    text-align: center;
+}
+
+/* 재고 표와 출고 내역의 최소 너비 */
+.shipment-table {
+    min-width: 640px;
+}
+
+.stock-table td:last-child {
+    color: var(--green);
+    font-weight: 700;
+}
+
+.stock-table tbody tr:nth-child(4n + 3),
+.stock-table tbody tr:nth-child(4n + 4) {
+    background: #f8faf4;
+}
+
+/* 출고 등록 카드와 선택한 재고 */
+.shipment-entry {
+    margin-top: 32px;
+    scroll-margin-top: 20px;
+}
+
+.shipment-fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: 14px;
+}
+
+/* 작물을 고르기 전에는 연도와 수확분을 잠시 비활성화 */
+.shipment-fields select:disabled {
+    background: var(--soft-green);
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+.shipment-stock output {
+    display: block;
+    margin-top: 3px;
+    font-size: 16px;
+}
+
+.shipment-message {
+    color: var(--green);
+    font-size: 14px;
+}
+
+.shipment-message.is-error {
+    color: #843e34;
+}
+
+/* 작은 화면에서는 출고 입력칸을 세로로 표시 */
+@media (max-width: 640px) {
+    .shipment-fields {
+        grid-template-columns: 1fr;
+    }
+}

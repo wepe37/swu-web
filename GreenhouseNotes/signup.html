@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입 | 농장노트</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+    <script src="js/auth.js" defer></script>
+</head>
+<body class="auth-page">
+    <main class="auth-layout">
+        <section class="auth-card" aria-labelledby="auth-title">
+            <div class="auth-panel">
+                <!-- 홈으로 이동하는 로고 -->
+                <a class="brand auth-brand" href="index.html">
+                    <img src="images/logo.png" alt="농장노트 홈" width="2172" height="724">
+                </a>
+
+                <!-- 회원가입 화면 소개 -->
+                <div class="auth-heading">
+                    <h1 id="auth-title">농장노트를 시작해요</h1>
+                    <p>계정을 만들고 재배 기록을 남겨 보세요.</p>
+                </div>
+
+                <!-- 아이디, 비밀번호, 비밀번호 확인 입력 폼 -->
+                <form class="auth-form" method="post">
+                    <div class="auth-field">
+                        <label for="username">아이디</label>
+                        <input id="username" name="username" type="text" autocomplete="username" required>
+                    </div>
+                    <div class="auth-field">
+                        <label for="password">비밀번호</label>
+                        <input id="password" name="password" type="password" autocomplete="new-password" required>
+                    </div>
+                    <div class="auth-field">
+                        <label for="password-confirm">비밀번호 확인</label>
+                        <input id="password-confirm" name="password_confirm" type="password" autocomplete="new-password" required>
+                    </div>
+                    <button class="button" type="submit">회원가입</button>
+                    <p class="auth-message" role="status"></p>
+                </form>
+
+                <!-- 로그인 화면으로 이동 -->
+                <p class="auth-switch">이미 계정이 있나요? <a href="login.html">로그인</a></p>
+            </div>
+
+            <!-- 회원가입 카드의 수확 작물 사진 -->
+            <div class="auth-photo">
+                <img src="images/signin.avif" alt="" width="740" height="493">
+            </div>
+        </section>
+    </main>
+</body>
+</html>

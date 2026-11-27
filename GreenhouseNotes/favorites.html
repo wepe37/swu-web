@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>즐겨찾기 | 농장노트</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/favorites.css">
+    <script src="js/sample-records.js" defer></script>
+    <script src="js/favorites.js" defer></script>
+</head>
+<body class="favorites-page">
+    <!-- 상단 메뉴와 로고 -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html">
+                <img src="images/logo.png" alt="농장노트 홈" width="2172" height="724">
+            </a>
+            <nav class="main-nav" aria-label="주 메뉴">
+                <a href="index.html">홈</a>
+                <a href="crops.html">작물 관리</a>
+                <a href="records.html">환경 기록</a>
+                <a href="favorites.html" aria-current="page">즐겨찾기</a>
+                <a href="harvest.html">수확·선별</a>
+                <a href="shipments.html">재고·출고</a>
+            </nav>
+            <a class="login-link" href="login.html">로그인</a>
+        </div>
+    </header>
+
+    <main class="container favorites-main">
+        <!-- 즐겨찾기 화면 제목 -->
+        <div class="favorites-heading">
+            <h1 class="heading-with-icon"><span class="heading-icon" aria-hidden="true">⭐</span>즐겨찾기</h1>
+            <p>관심 작물의 최근 환경 측정값을 한눈에 확인하세요.</p>
+        </div>
+
+        <!-- 즐겨찾기에 작물 추가 -->
+        <form class="favorite-add-form" id="favorite-add-form" method="post">
+            <div class="favorite-field">
+                <label for="favorite-crop">즐겨찾기에 추가할 작물</label>
+                <select name="crop_id" id="favorite-crop" required>
+                    <option value="">작물을 선택하세요</option>
+                    <option value="1" disabled>방울토마토</option>
+                    <option value="2">상추</option>
+                    <option value="3">바질</option>
+                </select>
+            </div>
+            <button class="button" type="submit">추가</button>
+        </form>
+
+        <!-- 즐겨찾는 작물과 작물별 최근 환경 기록 -->
+        <section aria-labelledby="favorite-list-title">
+            <div class="section-header">
+                <h2 id="favorite-list-title">즐겨찾는 작물</h2>
+                <p>예시 목록 · <span id="favorite-count">1종</span></p>
+            </div>
+            <!-- 작물 칸을 누르면 최근 기록이 펼쳐집니다. -->
+            <ul class="favorite-list">
+                <li class="favorite-item" data-crop-id="1">
+                    <details class="favorite-details">
+                        <summary class="favorite-summary">
+                            <span class="favorite-info">
+                                <strong class="favorite-name">방울토마토</strong>
+                                <time datetime="2026-11-25T09:00">11월 25일 09:00 측정</time>
+                            </span>
+                            <span class="favorite-values">
+                                <span><span class="favorite-label">재배지 온도</span><strong>24.6°C</strong></span>
+                                <span><span class="favorite-label">공기 습도</span><strong>67%</strong></span>
+                                <span><span class="favorite-label">토양 수분</span><strong>42%</strong></span>
+                            </span>
+                            <span class="favorite-chevron" aria-hidden="true"></span>
+                        </summary>
+                        <div class="favorite-history">
+                            <div class="favorite-history-heading">
+                                <h3>최근 환경 기록</h3>
+                                <a href="records.html?crop_id=1" aria-label="방울토마토 전체 기록 보기">전체 기록 보기 <span aria-hidden="true">→</span></a>
+                            </div>
+                            <ul class="favorite-history-list"></ul>
+                        </div>
+                    </details>
+                    <button class="favorite-star" type="button" aria-label="방울토마토 즐겨찾기 해제" title="즐겨찾기 해제">
+                        <span aria-hidden="true">★</span>
+                    </button>
+                </li>
+                <li class="favorite-item" data-crop-id="2" hidden>
+                    <details class="favorite-details">
+                        <summary class="favorite-summary">
+                            <span class="favorite-info">
+                                <strong class="favorite-name">상추</strong>
+                                <time datetime="2026-11-24T14:20">11월 24일 14:20 측정</time>
+                            </span>
+                            <span class="favorite-values">
+                                <span><span class="favorite-label">재배지 온도</span><strong>22.1°C</strong></span>
+                                <span><span class="favorite-label">공기 습도</span><strong>70%</strong></span>
+                                <span><span class="favorite-label">토양 수분</span><strong>54%</strong></span>
+                            </span>
+                            <span class="favorite-chevron" aria-hidden="true"></span>
+                        </summary>
+                        <div class="favorite-history">
+                            <div class="favorite-history-heading">
+                                <h3>최근 환경 기록</h3>
+                                <a href="records.html?crop_id=2" aria-label="상추 전체 기록 보기">전체 기록 보기 <span aria-hidden="true">→</span></a>
+                            </div>
+                            <ul class="favorite-history-list"></ul>
+                        </div>
+                    </details>
+                    <button class="favorite-star" type="button" aria-label="상추 즐겨찾기 해제" title="즐겨찾기 해제">
+                        <span aria-hidden="true">★</span>
+                    </button>
+                </li>
+                <li class="favorite-item" data-crop-id="3" hidden>
+                    <details class="favorite-details">
+                        <summary class="favorite-summary">
+                            <span class="favorite-info">
+                                <strong class="favorite-name">바질</strong>
+                                <time datetime="2026-11-24T10:30">11월 24일 10:30 측정</time>
+                            </span>
+                            <span class="favorite-values">
+                                <span><span class="favorite-label">재배지 온도</span><strong>23.8°C</strong></span>
+                                <span><span class="favorite-label">공기 습도</span><strong>62%</strong></span>
+                                <span><span class="favorite-label">토양 수분</span><strong>46%</strong></span>
+                            </span>
+                            <span class="favorite-chevron" aria-hidden="true"></span>
+                        </summary>
+                        <div class="favorite-history">
+                            <div class="favorite-history-heading">
+                                <h3>최근 환경 기록</h3>
+                                <a href="records.html?crop_id=3" aria-label="바질 전체 기록 보기">전체 기록 보기 <span aria-hidden="true">→</span></a>
+                            </div>
+                            <ul class="favorite-history-list"></ul>
+                        </div>
+                    </details>
+                    <button class="favorite-star" type="button" aria-label="바질 즐겨찾기 해제" title="즐겨찾기 해제">
+                        <span aria-hidden="true">★</span>
+                    </button>
+                </li>
+            </ul>
+
+            <!-- 목록이 비었거나 추가·해제했을 때 안내 -->
+            <p class="favorite-empty" id="favorite-empty" hidden>아직 즐겨찾는 작물이 없어요. 위에서 작물을 골라 추가해 보세요.</p>
+            <p class="favorite-message" id="favorite-message" role="status"></p>
+        </section>
+    </main>
+
+    <!-- 바닥글 -->
+    <footer class="site-footer">
+        <div class="container footer-inner"><span>농장노트</span></div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>재고·출고 | 농장노트</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/harvest.css">
+    <link rel="stylesheet" href="css/shipments.css">
+    <script src="js/sample-crops.js" defer></script>
+    <script src="js/sample-harvests.js" defer></script>
+    <script src="js/harvest-filters.js" defer></script>
+    <script src="js/sample-shipments.js" defer></script>
+    <script src="js/shipments.js" defer></script>
+</head>
+<body class="harvest-page" id="top">
+    <!-- 상단 메뉴와 로고 -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html">
+                <img src="images/logo.png" alt="농장노트 홈" width="2172" height="724">
+            </a>
+            <nav class="main-nav" aria-label="주 메뉴">
+                <a href="index.html">홈</a>
+                <a href="crops.html">작물 관리</a>
+                <a href="records.html">환경 기록</a>
+                <a href="favorites.html">즐겨찾기</a>
+                <a href="harvest.html">수확·선별</a>
+                <a href="shipments.html" aria-current="page">재고·출고</a>
+            </nav>
+            <a class="login-link" href="login.html">로그인</a>
+        </div>
+    </header>
+
+    <main class="container harvest-main">
+        <!-- 페이지 제목과 출고 등록으로 이동 -->
+        <div class="harvest-heading">
+            <div>
+                <h1 class="heading-with-icon"><span class="heading-icon" aria-hidden="true">📦</span>재고·출고</h1>
+                <p>수확분별 남은 재고를 확인하고 판매처별 출고를 기록하세요.</p>
+            </div>
+            <a class="button" href="#shipment-entry">출고 등록 <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <!-- 수확분과 상품 등급별 재고 현황 -->
+        <section aria-labelledby="stock-title">
+            <div class="section-header">
+                <h2 id="stock-title">수확분별 재고</h2>
+                <p id="stock-count" role="status">예시 재고</p>
+            </div>
+            <!-- 등록 작물과 수확 연도로 재고를 검색합니다. -->
+            <div class="harvest-filters">
+                <div class="crop-filter-buttons" id="harvest-filter-crops" role="group" aria-label="재고 작물 선택">
+                    <button type="button" data-crop-id="" aria-pressed="true">전체</button>
+                </div>
+                <div class="harvest-field harvest-year-filter">
+                    <label for="harvest-filter-year">수확 연도</label>
+                    <select id="harvest-filter-year" name="harvest_year">
+                        <option value="">전체 연도</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-wrap" role="region" aria-label="수확분별 재고 표" tabindex="0">
+                <table class="shipment-table stock-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">작물명</th>
+                            <th scope="col">수확일</th>
+                            <th scope="col">상품 등급</th>
+                            <th scope="col">선별 중량 (kg)</th>
+                            <th scope="col">출고 합계 (kg)</th>
+                            <th scope="col">남은 재고 (kg)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stock-rows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="harvest-panel shipment-entry" id="shipment-entry" aria-labelledby="shipment-form-title">
+            <div class="section-header">
+                <h2 id="shipment-form-title">출고 등록</h2>
+                <p>예시 출고는 새로고침하면 초기화돼요.</p>
+            </div>
+
+            <form id="shipment-form" class="harvest-form" method="post">
+                <div class="shipment-fields">
+                    <!-- 출고할 수확분을 작물과 수확 연도로 좁힙니다. -->
+                    <div class="harvest-field">
+                        <label for="shipment-crop">작물</label>
+                        <select id="shipment-crop" required>
+                            <option value="">작물을 선택하세요</option>
+                        </select>
+                    </div>
+                    <div class="harvest-field">
+                        <label for="shipment-year">수확 연도</label>
+                        <select id="shipment-year" disabled>
+                            <option value="">작물을 먼저 선택하세요</option>
+                        </select>
+                    </div>
+                    <div class="harvest-field">
+                        <label for="shipment-harvest">수확분</label>
+                        <select id="shipment-harvest" name="harvest_id" required disabled>
+                            <option value="">작물을 먼저 선택하세요</option>
+                        </select>
+                    </div>
+
+                    <!-- 상품 등급과 판매처 선택 -->
+                    <div class="harvest-field">
+                        <label for="shipment-grade">상품 등급</label>
+                        <select id="shipment-grade" name="grade" required>
+                            <option value="">등급을 선택하세요</option>
+                            <option value="regular">일반 상품</option>
+                            <option value="imperfect">못난이 상품</option>
+                        </select>
+                    </div>
+                    <div class="harvest-field">
+                        <div class="harvest-actions">
+                            <label for="shipment-buyer">판매처</label>
+                            <!-- 새 판매처를 등록하는 화면으로 이동 -->
+                            <a href="buyers.html#buyer-entry"><small>+ 판매처 추가</small></a>
+                        </div>
+                        <select id="shipment-buyer" name="buyer_id" required>
+                            <option value="">판매처를 선택하세요</option>
+                        </select>
+                    </div>
+
+                    <!-- 출고일, 출고량, 선택한 등급의 남은 재고 -->
+                    <div class="harvest-field">
+                        <label for="shipped-on">출고일</label>
+                        <input type="date" id="shipped-on" name="shipped_on" required>
+                    </div>
+                    <div class="harvest-field">
+                        <label for="shipment-quantity">출고량 (kg)</label>
+                        <input type="number" id="shipment-quantity" name="quantity_kg" min="0.01" max="999999.99" step="0.01" placeholder="예: 2" required>
+                    </div>
+                    <div class="harvest-total shipment-stock">
+                        <span>선택한 등급의 남은 재고</span>
+                        <output id="available-stock" for="shipment-harvest shipment-grade">수확분과 등급을 선택하세요.</output>
+                    </div>
+                </div>
+
+                <!-- 출고 반영과 재고 초과 안내 -->
+                <div class="harvest-actions">
+                    <button class="button" type="submit">예시 출고 등록</button>
+                    <p id="shipment-message" class="shipment-message" role="status"></p>
+                </div>
+            </form>
+        </section>
+
+        <!-- 판매처별 출고 내역 -->
+        <section class="harvest-list" aria-labelledby="shipment-list-title">
+            <div class="section-header">
+                <h2 id="shipment-list-title">판매처별 출고 내역</h2>
+                <p id="shipment-count">예시 출고 2건</p>
+            </div>
+            <div class="table-wrap" role="region" aria-label="출고 내역 표" tabindex="0">
+                <table class="shipment-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">출고일</th>
+                            <th scope="col">판매처</th>
+                            <th scope="col">수확분</th>
+                            <th scope="col">상품 등급</th>
+                            <th scope="col">출고량 (kg)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="shipment-rows"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- 바닥글과 맨 위로 이동 -->
+    <footer class="site-footer">
+        <div class="container footer-inner"><span>농장노트</span></div>
+    </footer>
+    <a class="back-to-top" href="#top" aria-label="맨 위로 이동"><span aria-hidden="true">↑</span></a>
+</body>
+</html>

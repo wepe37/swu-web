@@ -1,0 +1,56 @@
+/* 메모 수정 모드와 확인 안내 */
+.harvest-actions .button[hidden] {
+    display: none;
+}
+
+.buyer-list-message {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.buyer-list-message:empty {
+    margin-top: 0;
+}
+
+/* 긴 특징 메모는 같은 칸에서 줄을 바꿉니다. */
+.buyer-table .buyer-note-text {
+    min-width: 180px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* 판매처 목록의 메모 수정과 삭제 버튼 */
+.buyer-row-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.buyer-row-button {
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--green);
+    font: inherit;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.buyer-row-button:hover {
+    background: var(--soft-green);
+}
+
+.buyer-row-button:focus-visible {
+    outline: 3px solid #527154;
+    outline-offset: 3px;
+}
+
+.buyer-row-button.buyer-remove {
+    color: #843e34;
+}
+
+.buyer-row-button.buyer-remove:hover {
+    background: #f9eeeb;
+}

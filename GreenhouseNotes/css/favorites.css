@@ -1,0 +1,295 @@
+/* 즐겨찾기 페이지의 기본 여백과 제목 */
+.favorites-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.favorites-main {
+    flex: 1;
+    padding-block: 48px 68px;
+}
+
+.favorites-heading {
+    margin-bottom: 24px;
+}
+
+.favorites-heading h1 {
+    font-size: clamp(30px, 5vw, 43px);
+    line-height: 1.2;
+    letter-spacing: -.07em;
+}
+
+.favorites-heading p {
+    margin-top: 8px;
+    color: var(--muted);
+}
+
+/* 즐겨찾기에 추가할 작물 선택과 버튼 */
+.favorite-add-form {
+    display: grid;
+    grid-template-columns: minmax(0, 320px) auto;
+    align-items: end;
+    justify-content: start;
+    gap: 10px;
+    margin-bottom: 30px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+}
+
+.favorite-field {
+    display: grid;
+    gap: 6px;
+}
+
+.favorite-field label {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.favorite-field select {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1px solid #becbbd;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+}
+
+.favorite-add-form .button {
+    justify-content: center;
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.favorite-add-form .button:disabled {
+    background: #e7ece3;
+    color: var(--muted);
+    cursor: default;
+}
+
+.favorite-field select:focus-visible,
+.favorite-add-form .button:focus-visible,
+.favorite-star:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+}
+
+/* 관심 작물과 최근 환경 측정값 */
+.favorite-list {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.favorite-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 12px;
+    padding-right: 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+}
+
+.favorite-item[hidden] {
+    display: none;
+}
+
+.favorite-summary {
+    display: grid;
+    grid-template-columns: minmax(140px, 1fr) minmax(0, 1.6fr) auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 76px;
+    padding: 14px 8px 14px 20px;
+    border-radius: 11px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.favorite-summary::-webkit-details-marker {
+    display: none;
+}
+
+.favorite-summary:hover {
+    background: var(--soft-green);
+}
+
+.favorite-summary:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: -3px;
+}
+
+.favorite-name, .favorite-label {
+    display: block;
+}
+
+.favorite-name, .favorite-values strong {
+    font-size: 17px;
+}
+
+.favorite-info time, .favorite-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.favorite-values {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.favorite-chevron {
+    width: 9px;
+    height: 9px;
+    margin: -4px 1px 0;
+    border-right: 2px solid var(--green);
+    border-bottom: 2px solid var(--green);
+    transform: rotate(45deg);
+}
+
+.favorite-details[open] .favorite-chevron {
+    margin-top: 4px;
+    transform: rotate(225deg);
+}
+
+/* 펼친 곳의 최근 환경 기록과 전체 기록 링크 */
+.favorite-history {
+    margin-left: 20px;
+    padding: 14px 8px 16px 0;
+    border-top: 1px solid var(--line);
+}
+
+.favorite-history-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    margin-bottom: 8px;
+}
+
+.favorite-history-heading h3 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.favorite-history-heading a {
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.favorite-history-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+}
+
+.favorite-history-list li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.favorite-history-list li:last-child {
+    border-bottom: 0;
+}
+
+/* 별 모양 즐겨찾기 해제 버튼 */
+.favorite-star {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-top: 16px;
+    padding: 0;
+    border: 1px solid #eadfbb;
+    border-radius: 10px;
+    background: #faf4df;
+    color: #88610b;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.favorite-star:hover {
+    background: #f1e6bd;
+}
+
+/* 빈 목록과 추가·해제 안내 */
+.favorite-empty {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--muted);
+}
+
+.favorite-message {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.favorite-message:empty {
+    margin: 0;
+}
+
+/* 작은 화면에서는 작물 이름 아래로 측정값을 배치 */
+@media (max-width: 640px) {
+    .favorites-main {
+        padding-block: 30px 54px;
+    }
+
+    .favorite-add-form {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .favorite-item {
+        gap: 4px;
+        padding-right: 10px;
+    }
+
+    .favorite-summary {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+        padding-left: 12px;
+    }
+
+    .favorite-values {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .favorite-chevron {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .favorite-star {
+        margin-top: 10px;
+    }
+
+    .favorite-history {
+        margin-left: 12px;
+    }
+
+    .favorite-history-list time {
+        flex-basis: 100%;
+    }
+}

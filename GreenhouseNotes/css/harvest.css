@@ -1,0 +1,225 @@
+/* 수확·선별 화면의 기본 여백과 제목 */
+.harvest-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.harvest-main {
+    flex: 1;
+    padding-block: 48px 68px;
+}
+
+.harvest-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.harvest-heading h1 {
+    font-size: clamp(30px, 5vw, 43px);
+    line-height: 1.2;
+    letter-spacing: -.07em;
+}
+
+.harvest-heading p {
+    margin-top: 8px;
+    color: var(--muted);
+}
+
+/* 수확 등록 카드와 입력창 */
+.harvest-panel {
+    padding: clamp(16px, 3vw, 26px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+}
+
+.harvest-form, .harvest-fields, .harvest-field, .grade-grid {
+    display: grid;
+    gap: 14px;
+}
+
+.harvest-form {
+    gap: 20px;
+}
+
+.harvest-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.harvest-field {
+    min-width: 0;
+    gap: 6px;
+}
+
+.harvest-field label, .grade-fields legend {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.harvest-field input, .harvest-field select, .harvest-field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #becbbd;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+}
+
+.harvest-field textarea {
+    resize: vertical;
+}
+
+.harvest-field input:focus, .harvest-field select:focus, .harvest-field textarea:focus {
+    border-color: var(--green);
+    outline: 2px solid #4f735333;
+}
+
+/* 일반·못난이 중량과 합계 */
+.grade-fields {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.grade-fields legend {
+    margin-bottom: 8px;
+    padding: 0;
+}
+
+.grade-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+}
+
+.harvest-total {
+    padding: 8px 13px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--soft-green);
+    color: var(--green);
+}
+
+.harvest-total span {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.harvest-total output {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.optional-label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+/* 저장, 초기화 및 안내 문구 */
+.harvest-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+
+.harvest-actions .button {
+    justify-content: center;
+    border: 1px solid transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.harvest-actions .button:focus-visible {
+    outline: 3px solid #527154;
+    outline-offset: 3px;
+}
+
+.harvest-actions .harvest-reset {
+    border-color: #becbbd;
+    background: #fff;
+    color: var(--green);
+}
+
+.harvest-actions .harvest-reset:hover {
+    background: var(--soft-green);
+}
+
+#harvest-message {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* 수확 기록과 재고 표의 공통 필터 */
+.harvest-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin-bottom: 14px;
+}
+
+.harvest-year-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.harvest-year-filter label {
+    white-space: nowrap;
+}
+
+.harvest-year-filter select {
+    width: auto;
+    min-height: 40px;
+}
+
+/* 수확 기록 표 */
+.harvest-list {
+    margin-top: 32px;
+}
+
+.harvest-table {
+    min-width: 730px;
+}
+
+.harvest-table td:last-child {
+    white-space: normal;
+}
+
+.harvest-table td.harvest-empty {
+    padding: 26px 16px;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* 작은 화면에서는 날짜와 총 수확량을 다음 줄에 표시 */
+@media (max-width: 640px) {
+    .harvest-main {
+        padding-block: 30px 54px;
+    }
+
+    .harvest-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .grade-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .harvest-total {
+        grid-column: 1 / -1;
+    }
+}

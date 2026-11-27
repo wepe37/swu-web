@@ -1,0 +1,310 @@
+/* 환경 기록 페이지의 배경과 기본 여백 */
+.records-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.records-main {
+    flex: 1;
+    padding-block: 48px 68px;
+}
+
+/* 페이지 제목과 오른쪽 등록 버튼 */
+.records-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.records-heading h1 {
+    font-size: clamp(30px, 5vw, 43px);
+    line-height: 1.2;
+    letter-spacing: -.07em;
+}
+
+.records-heading p {
+    margin-top: 8px;
+    color: var(--muted);
+}
+
+/* 작물과 날짜 검색 영역 */
+.record-search {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 14px;
+    margin-bottom: 30px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+}
+
+/* 작물별 기록을 바로 볼 수 있는 선택 버튼 */
+.record-crop-filter {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.record-crop-filter legend {
+    margin-bottom: 8px;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.record-field {
+    display: grid;
+    gap: 6px;
+}
+
+.date-filter {
+    width: min(100%, 380px);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.date-filter legend {
+    margin-bottom: 6px;
+    padding: 0;
+}
+
+.date-inputs {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 7px;
+}
+
+.record-field label, .date-filter legend {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.record-field input, .record-field select, .date-inputs input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1px solid #becbbd;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+}
+
+.record-field input:focus, .record-field select:focus, .date-inputs input:focus {
+    border-color: var(--green);
+    outline: 2px solid #4f735333;
+}
+
+/* 검색, 취소, 저장에 공통으로 쓰는 버튼 */
+.search-buttons, .editor-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.records-main button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.records-main .button {
+    justify-content: center;
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+
+.records-main button:focus-visible {
+    outline: 3px solid #527154;
+    outline-offset: 3px;
+}
+
+.records-main .button-light {
+    border-color: #becbbd;
+    background: #fff;
+    color: var(--green);
+}
+
+.records-main .button-light:hover {
+    background: var(--soft-green);
+}
+
+/* 기록 개수와 정렬 선택 */
+.record-list-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+}
+
+.record-sort {
+    display: flex;
+    align-items: center;
+}
+
+.record-sort label {
+    white-space: nowrap;
+}
+
+.record-sort select {
+    width: auto;
+    min-height: 36px;
+}
+
+/* 기록 목록과 행의 수정·삭제 버튼 */
+.record-table {
+    min-width: 710px;
+}
+
+.record-table tr:hover td, .record-table tr:hover th[scope="row"] {
+    background: #f9fbf6;
+}
+
+.row-tools {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.row-action {
+    display: inline-block;
+    padding: 5px 9px;
+    border: 1px solid #cbd6c9;
+    border-radius: 7px;
+    background: var(--paper);
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.row-action:hover {
+    background: var(--soft-green);
+}
+
+.row-action.delete-record {
+    color: #843e34;
+}
+
+.row-action.delete-record:hover {
+    background: #f9eeeb;
+}
+
+.record-table .empty-records {
+    padding: 28px 16px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.record-message {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.record-message:empty {
+    margin: 0;
+}
+
+/* 등록·수정 입력 양식 */
+.record-editor {
+    max-width: 780px;
+}
+
+.return-link {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.return-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.record-form {
+    padding: clamp(16px, 4vw, 30px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--paper);
+}
+
+.record-form .field-row {
+    grid-template-columns: 100px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+/* 환경 기록 입력 중 작물 추가 화면으로 이동 */
+.record-crop-select {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+
+.record-crop-select select {
+    flex: 1 1 13rem;
+    width: auto;
+}
+
+.record-crop-select a {
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.record-crop-select a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.measurement-fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.editor-buttons {
+    justify-content: center;
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.editor-buttons .button {
+    min-width: 94px;
+}
+
+/* 작은 화면의 검색 폼과 입력 양식 */
+@media (max-width: 570px) {
+    .records-main {
+        padding-block: 30px 54px;
+    }
+
+    .record-search, .measurement-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .record-form .field-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+}

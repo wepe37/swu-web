@@ -13,16 +13,16 @@
     <!-- 상단 메뉴와 로고 -->
     <header class="site-header">
         <div class="container header-inner">
-            <a class="brand" href="index.html">
+            <a class="brand" href="index.php">
                 <img src="images/logo.png" alt="농장노트 홈" width="2172" height="724">
             </a>
             <nav class="main-nav" aria-label="주 메뉴">
-                <a href="index.html">홈</a>
-                <a href="crops.html">작물 관리</a>
-                <a href="records.html">환경 기록</a>
-                <a href="favorites.html">즐겨찾기</a>
-                <a href="harvest.html">수확·선별</a>
-                <a href="shipments.html">재고·출고</a>
+                <a href="index.php">홈</a>
+                <a href="crops.php">작물 관리</a>
+                <a href="records.php">환경 기록</a>
+                <a href="favorites.php">즐겨찾기</a>
+                <a href="harvest.php">수확·선별</a>
+                <a href="shipments.php">재고·출고</a>
             </nav>
             <a class="login-link" href="login.html">로그인</a>
         </div>
@@ -30,7 +30,7 @@
 
     <main class="container records-main record-editor">
         <!-- 목록으로 돌아가기와 입력 화면 제목 -->
-        <a class="return-link" href="records.html"><span aria-hidden="true">←</span> 환경 기록 목록</a>
+        <a class="return-link" href="records.php"><span aria-hidden="true">←</span> 환경 기록 목록</a>
         <div class="records-heading">
             <div>
                 <h1 class="heading-with-icon"><span class="heading-icon" aria-hidden="true">📋</span><span id="form-title">환경 기록 등록</span></h1>
@@ -53,7 +53,7 @@
                         <option value="3">바질</option>
                     </select>
                     <!-- 목록에 없는 작물을 추가하는 화면으로 이동 -->
-                    <a href="crops.html#crop-add-title"><span aria-hidden="true">+</span> 새 작물 추가</a>
+                    <a href="crops.php#crop-add-title"><span aria-hidden="true">+</span> 새 작물 추가</a>
                 </div>
             </div>
             <div class="record-field field-row">
@@ -79,7 +79,7 @@
 
             <!-- 취소·저장 버튼 -->
             <div class="editor-buttons">
-                <a class="button button-light" href="records.html">취소</a>
+                <a class="button button-light" href="records.php">취소</a>
                 <button class="button" type="submit">저장</button>
             </div>
             <p id="form-message" class="record-message" role="status"></p>

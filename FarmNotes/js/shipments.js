@@ -1,9 +1,14 @@
-// 등록된 예시 판매처와 출고 내역
-const buyerNames = Object.fromEntries(sampleBuyers.map(function (buyer) {
+// 로그인한 회원의 수확분, 판매처, 출고 내역을 가져옵니다.
+const shipmentDataElement = document.querySelector("#shipment-data");
+const shipmentData = shipmentDataElement ? JSON.parse(shipmentDataElement.textContent) : null;
+const shipmentCrops = shipmentData ? sortHarvestCrops(shipmentData.crops) : sortedCrops;
+const allHarvests = shipmentData ? shipmentData.harvests : sampleHarvests;
+const availableBuyers = shipmentData ? shipmentData.buyers : sampleBuyers;
+const shipments = shipmentData ? shipmentData.shipments : sampleShipments.slice();
+const buyerNames = Object.fromEntries(availableBuyers.map(function (buyer) {
     return [buyer.id, buyer.name];
 }));
 const gradeNames = { regular: "일반 상품", imperfect: "못난이 상품" };
-const shipments = sampleShipments.slice();
 
 const shipmentForm = document.querySelector("#shipment-form");
 const shipmentCrop = document.querySelector("#shipment-crop");
@@ -22,7 +27,7 @@ const shipmentCount = document.querySelector("#shipment-count");
 const kgFormat = new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 2 });
 
 // 등록 작물과 판매처를 입력 폼의 선택 목록에 넣습니다.
-for (const crop of sortedCrops) {
+for (const crop of shipmentCrops) {
     shipmentCrop.append(new Option(crop.name, String(crop.id)));
 }
 
@@ -53,14 +58,14 @@ function getStock(harvest, grade) {
 }
 
 function getSelectedHarvest() {
-    return sampleHarvests.find(function (harvest) {
+    return allHarvests.find(function (harvest) {
         return String(harvest.id) === harvestSelect.value;
     });
 }
 
 // 고른 작물의 수확분에서 연도를 구합니다.
 function getShipmentCropHarvests() {
-    return sampleHarvests.filter(function (harvest) {
+    return allHarvests.filter(function (harvest) {
         return String(harvest.cropId) === shipmentCrop.value;
     });
 }
@@ -139,7 +144,7 @@ function showStockTable(harvests) {
         }
     }
 
-    stockCount.textContent = "예시 수확분 " + harvests.length + "건";
+    stockCount.textContent = (shipmentData ? "수확분 " : "예시 수확분 ") + harvests.length + "건";
     if (harvests.length === 0) {
         const row = stockRows.insertRow();
         const cell = row.insertCell();
@@ -157,7 +162,7 @@ function showShipmentHistory() {
         return second.shippedOn.localeCompare(first.shippedOn);
     });
     for (const shipment of latestFirst) {
-        const harvest = sampleHarvests.find(function (item) {
+        const harvest = allHarvests.find(function (item) {
             return item.id === shipment.harvestId;
         });
         addTableRow(shipmentRows, [
@@ -167,7 +172,12 @@ function showShipmentHistory() {
         ]);
     }
 
-    shipmentCount.textContent = "예시 출고 " + shipments.length + "건";
+    shipmentCount.textContent = (shipmentData ? "출고 " : "예시 출고 ") + shipments.length + "건";
+    if (shipments.length === 0) {
+        const cell = shipmentRows.insertRow().insertCell();
+        cell.colSpan = 5;
+        cell.textContent = "아직 등록한 출고가 없어요.";
+    }
 }
 
 // 수확분과 등급을 선택하면 해당 재고를 바로 보여 줍니다.
@@ -204,7 +214,6 @@ gradeSelect.addEventListener("change", showAvailableStock);
 
 // 출고량이 해당 등급의 남은 재고를 넘는지 검사합니다.
 shipmentForm.addEventListener("submit", function (event) {
-    event.preventDefault();
 
     const harvest = getSelectedHarvest();
     const grade = gradeSelect.value;
@@ -212,21 +221,29 @@ shipmentForm.addEventListener("submit", function (event) {
     const quantityKg = Number(quantity.value);
 
     if (!harvest || !gradeNames[grade] || !buyerNames[buyerId] || !shippedOn.value || quantityKg <= 0) {
+        event.preventDefault();
         showMessage("출고에 필요한 항목과 중량을 입력해 주세요.", true);
         return;
     }
 
     if (shippedOn.value < harvest.harvestedOn) {
+        event.preventDefault();
         showMessage("출고일은 수확일과 같거나 이후여야 해요.", true);
         return;
     }
 
     const stock = getStock(harvest, grade);
     if (quantityKg > stock.remainingKg) {
+        event.preventDefault();
         showMessage("남은 재고 " + kgFormat.format(stock.remainingKg) + " kg을(를) 초과할 수 없어요.", true);
         return;
     }
 
+    // 실제 출고는 PHP에서 남은 재고를 다시 확인한 뒤 저장합니다.
+    if (shipmentData) {
+        return;
+    }
+    event.preventDefault();
     // 입력한 출고를 현재 화면의 예시 목록과 재고에 반영합니다.
     shipments.unshift({
         harvestId: harvest.id,
@@ -243,7 +260,7 @@ shipmentForm.addEventListener("submit", function (event) {
     showMessage("예시 출고를 반영했어요.", false);
 });
 
-const updateStockTable = setupHarvestFilters(showStockTable);
+const updateStockTable = setupHarvestFilters(showStockTable, shipmentCrops, allHarvests);
 showShipmentHistory();
 showShipmentYears();
 showShipmentHarvests();

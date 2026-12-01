@@ -8,8 +8,24 @@ if (searchForm) {
 
     const sortOrder = document.querySelector("#record-sort");
     const searchCrop = document.querySelector("#search-crop");
+
+    // PHP에서 전달한 기록과 등록 작물로 목록과 작물 버튼을 준비합니다.
+    const dataElement = document.querySelector("#record-data");
+    const recordData = dataElement ? JSON.parse(dataElement.textContent) : null;
+    const allRecords = recordData ? recordData.records : sampleRecords;
+    if (recordData) {
+        const cropFilter = document.querySelector("#record-crop-filter .crop-filter-buttons");
+        for (const [cropId, cropName] of Object.entries(recordData.crops)) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.dataset.cropId = cropId;
+            button.setAttribute("aria-pressed", "false");
+            button.textContent = cropName;
+            cropFilter.append(button);
+        }
+    }
     const cropButtons = document.querySelectorAll("#record-crop-filter button");
-    let matchingRecords = sampleRecords;
+    let matchingRecords = allRecords;
 
     // 검색 결과를 선택한 순서로 정렬해서 표시합니다.
     function showRecords() {
@@ -23,10 +39,13 @@ if (searchForm) {
         });
 
         list.innerHTML = "";
-        count.textContent = "예시 기록 " + records.length + "건";
+        count.textContent = (recordData ? "기록 " : "예시 기록 ") + records.length + "건";
 
         if (records.length === 0) {
-            list.innerHTML = '<tr><td class="empty-records" colspan="6">조건에 맞는 기록이 없어요.</td></tr>';
+            const emptyCell = list.insertRow().insertCell();
+            emptyCell.colSpan = 6;
+            emptyCell.className = "empty-records";
+            emptyCell.textContent = "조건에 맞는 기록이 없어요.";
         }
 
         for (const record of records) {
@@ -37,8 +56,45 @@ if (searchForm) {
                 row.insertCell().textContent = value;
             }
 
-            // 수정은 공용 입력 양식으로 이동하고, 삭제 전에는 확인창을 엽니다.
             const actions = row.insertCell();
+            if (recordData) {
+                // 저장된 기록의 번호를 수정 화면으로 보냅니다.
+                const editLink = document.createElement("a");
+                editLink.className = "row-action";
+                editLink.href = "record-form.php?record_id=" + encodeURIComponent(record.id);
+                editLink.textContent = "수정";
+                editLink.setAttribute("aria-label", record.crop + " " + date + " 기록 수정");
+
+                // 삭제할 기록 번호는 확인창을 통과한 뒤 POST로 보냅니다.
+                const deleteForm = document.createElement("form");
+                deleteForm.action = "record_delete.php";
+                deleteForm.method = "post";
+
+                const recordId = document.createElement("input");
+                recordId.type = "hidden";
+                recordId.name = "record_id";
+                recordId.value = record.id;
+
+                const deleteButton = document.createElement("button");
+                deleteButton.className = "row-action delete-record";
+                deleteButton.type = "submit";
+                deleteButton.textContent = "삭제";
+                deleteButton.setAttribute("aria-label", record.crop + " " + date + " 기록 삭제");
+                deleteForm.append(recordId, deleteButton);
+                deleteForm.addEventListener("submit", function (event) {
+                    if (!window.confirm(record.crop + "의 " + date + " 기록을 삭제할까요?")) {
+                        event.preventDefault();
+                    }
+                });
+
+                const rowTools = document.createElement("div");
+                rowTools.className = "row-tools";
+                rowTools.append(editLink, deleteForm);
+                actions.append(rowTools);
+                continue;
+            }
+
+            // HTML 미리보기의 수정·삭제 동작을 표시합니다.
             actions.innerHTML =
                 '<div class="row-tools">' +
                 '<a class="row-action" href="record-form.html?record_id=' + record.id + '">수정</a>' +
@@ -74,7 +130,7 @@ if (searchForm) {
         message.textContent = "";
         selectCrop(cropId);
         const matching = [];
-        for (const record of sampleRecords) {
+        for (const record of allRecords) {
             const day = record.measuredAt.slice(0, 10);
             if ((!cropId || String(record.cropId) === cropId) &&
                 (!startDate || startDate <= day) &&
@@ -106,7 +162,7 @@ if (searchForm) {
         message.textContent = "";
         sortOrder.value = "newest";
         selectCrop("");
-        matchingRecords = sampleRecords;
+        matchingRecords = allRecords;
         showRecords();
     });
 

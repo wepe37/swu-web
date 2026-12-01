@@ -1,4 +1,6 @@
 const harvestForm = document.querySelector("#harvest-form");
+const harvestDataElement = document.querySelector("#harvest-data");
+const harvestData = harvestDataElement ? JSON.parse(harvestDataElement.textContent) : null;
 const regularInput = document.querySelector("#regular-kg");
 const imperfectInput = document.querySelector("#imperfect-kg");
 const harvestTotal = document.querySelector("#harvest-total");
@@ -20,16 +22,18 @@ regularInput.addEventListener("input", showHarvestWeight);
 imperfectInput.addEventListener("input", showHarvestWeight);
 showHarvestWeight();
 
-// PHP 연결 전에는 저장 대신 미리보기 안내를 표시합니다.
+// 중량을 확인하고, 미리보기 양식에서는 저장 안내를 표시합니다.
 harvestForm.addEventListener("submit", function (event) {
-    event.preventDefault();
-
     if (getHarvestWeight() <= 0) {
+        event.preventDefault();
         harvestMessage.textContent = "일반 상품이나 못난이 상품의 중량을 입력해 주세요.";
         return;
     }
 
-    harvestMessage.textContent = "예시 화면이에요. 수확 기록 저장은 PHP 연결 후 사용할 수 있어요.";
+    if (!harvestForm.hasAttribute("action")) {
+        event.preventDefault();
+        harvestMessage.textContent = "수확 기록 저장은 PHP 연결 후 사용할 수 있어요.";
+    }
 });
 
 // 폼을 비우면 총 수확량과 안내도 초기화합니다.
@@ -44,7 +48,7 @@ const harvestCount = document.querySelector("#harvest-record-count");
 
 function showHarvestRecords(harvests) {
     harvestRows.replaceChildren();
-    harvestCount.textContent = "예시 기록 " + harvests.length + "건";
+    harvestCount.textContent = (harvestData ? "기록 " : "예시 기록 ") + harvests.length + "건";
 
     if (harvests.length === 0) {
         const cell = harvestRows.insertRow().insertCell();
@@ -69,10 +73,14 @@ function showHarvestRecords(harvests) {
         row.insertCell().textContent = weightFormat.format(harvest.imperfectKg);
 
         const total = document.createElement("strong");
-        total.textContent = weightFormat.format(harvest.regularKg + harvest.imperfectKg);
+        total.textContent = weightFormat.format(Number(harvest.regularKg) + Number(harvest.imperfectKg));
         row.insertCell().append(total);
         row.insertCell().textContent = harvest.note;
     }
 }
 
-setupHarvestFilters(showHarvestRecords);
+if (harvestData) {
+    setupHarvestFilters(showHarvestRecords, sortHarvestCrops(harvestData.crops), harvestData.harvests);
+} else {
+    setupHarvestFilters(showHarvestRecords);
+}
